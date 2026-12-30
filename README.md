@@ -7,6 +7,12 @@ A neumorphic (soft UI) calculator built with plain HTML, CSS and JavaScript — 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen?style=flat)
 
+## Live Demo
+
+**Try it live: [ayyaz-calculator.vercel.app](https://ayyaz-calculator.vercel.app)**
+
+Deployed on Vercel from this repository — every push to `main` redeploys automatically.
+
 ## Features
 
 - Soft neumorphic design with rounded display and soft shadows
