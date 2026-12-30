@@ -9,9 +9,10 @@
    4. Toolbar (history / theme toggles)
    5. Display
    6. History panel
-   7. Keypad & keys
-   8. Responsive tweaks
-   9. Reduced motion
+   7. Keypad & keys (incl. scientific)
+   8. Toast feedback
+   9. Responsive tweaks
+  10. Reduced motion
    ========================================================================== */
 
 
@@ -120,13 +121,19 @@ button:focus-visible {
    -------------------------------------------------------------------------- */
 .calculator {
   width: min(340px, 100%);
+  position: relative;
   padding: 20px 22px 24px;
   border-radius: var(--radius-shell);
   background: var(--color-surface);
   box-shadow:
     18px 18px 36px var(--shadow-dark),
     -18px -18px 36px var(--shadow-light);
-  transition: background 0.25s ease, box-shadow 0.25s ease;
+  transition: background 0.25s ease, box-shadow 0.25s ease, width 0.25s ease;
+}
+
+/* Scientific mode: a little wider so the extra keys breathe. */
+.calculator--scientific {
+  width: min(384px, 100%);
 }
 
 
@@ -153,9 +160,27 @@ button:focus-visible {
   transition: box-shadow 0.12s ease, transform 0.12s ease, color 0.12s ease;
 }
 
+.toolbar-group {
+  display: flex;
+  gap: 10px;
+}
+
 .icon-button:hover {
   color: var(--color-text-strong);
 }
+
+.icon-button--text {
+  font-size: 15px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+/* Copy button swaps to a checkmark briefly after copying. */
+#copyButton .icon-check { display: none; }
+#copyButton.is-copied { color: var(--color-accent); }
+#copyButton.is-copied .icon-check { display: block; }
+#copyButton.is-copied svg:first-child { display: none; }
 
 .icon-button:active,
 .icon-button[aria-expanded="true"],
@@ -190,6 +215,12 @@ button:focus-visible {
     inset 7px 7px 14px var(--shadow-dark),
     inset -7px -7px 14px var(--shadow-light);
   overflow: hidden;
+  cursor: pointer;
+}
+
+.display:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .display__history {
@@ -213,6 +244,10 @@ button:focus-visible {
   text-overflow: ellipsis;
   direction: ltr;
 }
+
+/* Long results shrink instead of clipping. */
+.display__value--long { font-size: 27px; }
+.display__value--xlong { font-size: 21px; }
 
 /* Error state: red, slightly smaller so the message fits. */
 .display--error .display__value {
@@ -259,6 +294,23 @@ button:focus-visible {
 
 .history-panel__clear:hover {
   color: var(--color-danger-hover);
+}
+
+.history-panel__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.history-panel__export {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+
+.history-panel__export:hover {
+  color: var(--color-accent-hover);
 }
 
 .history-panel__list {
@@ -366,8 +418,59 @@ button:focus-visible {
 }
 
 
+/* Scientific keys: five across, smaller, accent-tinted labels. */
+.keypad--scientific {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.key--sci {
+  height: 46px;
+  border-radius: 14px;
+  font-size: 15px;
+  color: var(--color-accent);
+}
+
+.key--sci:hover {
+  color: var(--color-accent-hover);
+}
+
+.key--angle {
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+
+
 /* --------------------------------------------------------------------------
-   8. Responsive tweaks (small phones)
+   8. Toast feedback (copied / exported / angle unit)
+   -------------------------------------------------------------------------- */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 8px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--color-text-strong);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 5;
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Responsive tweaks (small phones)
    -------------------------------------------------------------------------- */
 @media (max-width: 380px) {
   .calculator {
@@ -387,11 +490,33 @@ button:focus-visible {
     --key-height: 54px;
     font-size: 18px;
   }
+
+  .keypad--scientific {
+    gap: 8px;
+  }
+
+  .key--sci {
+    height: 42px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+
+  .display__value--long { font-size: 23px; }
+  .display__value--xlong { font-size: 18px; }
+
+  .icon-button {
+    width: 37px;
+    height: 37px;
+  }
+
+  .toolbar-group {
+    gap: 7px;
+  }
 }
 
 
 /* --------------------------------------------------------------------------
-   9. Reduced motion
+  10. Reduced motion
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -399,4 +524,10 @@ button:focus-visible {
   *::after {
     transition: none !important;
   }
+}
+
+/* The hidden attribute must win over .keypad's display:grid. */
+.keypad[hidden],
+.history-panel[hidden] {
+  display: none;
 }

@@ -10,13 +10,16 @@ A neumorphic (soft UI) calculator built with plain HTML, CSS and JavaScript — 
 ## Features
 
 - Soft neumorphic design with rounded display and soft shadows
+- **Scientific mode** (`fx` toggle) — sin, cos, tan, log, ln, √, x², xʸ, π, e, brackets, +/− and 1/x, with a **DEG/RAD** angle toggle; both preferences are remembered
+- **Copy result** — copy button or click the display, with toast + checkmark feedback
+- Thousand separators on results (1,234,567) and long results shrink to fit instead of clipping
 - **Dark mode toggle** — remembered between visits, follows your OS preference on first visit
-- **History panel** — last 30 calculations saved in `localStorage`; click an entry to reuse its result
-- Full arithmetic: `+` `-` `*` `/` `%` and decimals, with correct operator precedence
+- **History panel** — last 30 calculations saved in `localStorage`; click an entry to reuse its result, **export** it as a text file, or clear it
+- Full arithmetic: `+` `-` `*` `/` `%` `^` and decimals, with correct operator precedence, brackets and implicit multiplication (`2π`, `3(4+1)`)
 - Expression display (e.g. `125.5*5`) with the last calculation above it
 - `AC` clear and `DEL` backspace, chained operations after `=`
 - Percent handling (e.g. `200*10% = 20`) and friendly errors (e.g. "Cannot divide by 0")
-- Keyboard support: numbers, operators, `Enter` for `=`, `Escape` for AC, `Backspace` for DEL
+- Keyboard support: numbers, operators, brackets, `^`, `Enter` for `=`, `Escape` for AC, `Backspace` for DEL
 - Responsive mobile layout, button press animation
 - Accessible: labelled buttons, `aria-live` display, visible focus ring, reduced-motion support
 - Safe expression evaluation with a hand-written parser — no `eval()`
@@ -28,7 +31,7 @@ A neumorphic (soft UI) calculator built with plain HTML, CSS and JavaScript — 
 | Markup | Semantic HTML5 |
 | Styling | CSS3 with custom properties (design tokens for light/dark themes) |
 | Logic | Vanilla JavaScript (ES6+), shunting-yard expression parser |
-| Storage | `localStorage` for history and theme |
+| Storage | `localStorage` for history, theme, scientific mode and angle unit |
 | Tests | Node.js built-in test runner |
 
 ## Project structure
@@ -76,6 +79,8 @@ node --test tests/calculator.test.js
 - Theming with CSS variables — dark mode is just a second set of tokens
 - Tokenizing and evaluating expressions with the shunting-yard algorithm
 - Handling edge cases: unary minus, trailing operators, repeated decimals, floating-point noise (`0.1 + 0.2`)
+- Extending the parser: right-associative power, functions, constants, brackets and implicit multiplication
+- Clipboard API with a fallback for non-secure contexts, and generating a downloadable file with `Blob`
 - Persisting small state with `localStorage`, with safe fallbacks
 - Writing readable, sectioned code with a table of contents per file
 
